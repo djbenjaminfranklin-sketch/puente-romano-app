@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Puente Romano Beach Resort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #b8944f;
+      --gold-light: #c9a96e;
+      --gold-dark: #9a7a3c;
+      --bg: #faf9f7;
+      --bg2: #f2f0ec;
+      --surface: #ffffff;
+      --border: #e8e5e0;
+      --border-light: #f0ede8;
+      --text: #1a1714;
+      --text2: #5c564e;
+      --text3: #8a847a;
+      --text4: #b5b0a8;
+      --green: #0c1a3a;
+      --green-light: #162850;
+    }
+
+    html, body { background: #e8e5e0; overflow: hidden; height: 100%; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== PHONE ===== */
+    .phone {
+      width: 393px; height: 852px;
+      border-radius: 52px;
+      border: 3px solid #d0ccc6;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg);
+      box-shadow:
+        0 40px 100px rgba(0,0,0,0.15),
+        0 0 0 1px rgba(255,255,255,0.8) inset;
+    }
+    .phone::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 126px; height: 34px;
+      background: var(--bg);
+      border-radius: 0 0 18px 18px;
+      z-index: 200;
+    }
+
+    @media (max-width: 499px) {
+      body { align-items: stretch; background: var(--bg); }
+      .phone { width: 100%; height: 100%; border-radius: 0; border: none; box-shadow: none; }
+      .phone::before { display: none; }
+    }
+
+    /* ===== SCREENS ===== */
+    .screen {
+      position: absolute; inset: 0;
+      overflow-y: auto; overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      background: var(--bg);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22,1,0.36,1);
+      transform: translateX(40px);
+      padding-bottom: 85px;
+    }
+    .screen::-webkit-scrollbar { display: none; }
+    .screen.active { opacity: 1; pointer-events: auto; transform: translateX(0); z-index: 10; }
+
+    /* ===== STATUS BAR ===== */
+    .sbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 28px 8px;
+      font-size: 15px; font-weight: 600; color: var(--text);
+      position: sticky; top: 0; z-index: 50; background: var(--bg);
+    }
+    .sbar-r { display: flex; gap: 5px; align-items: center; }
+    .sbar-r svg { width: 18px; height: 12px; fill: var(--text); }
+
+    /* ===== HOME ===== */
+    .home-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 20px 14px;
+    }
+    .hh-logo { display: flex; align-items: center; gap: 12px; }
+    .hh-sq {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(12,26,58,0.3);
+    }
+    .hh-sq span { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px; color: #fff; }
+    .hh-txt .t1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; line-height: 1; color: var(--green);
+    }
+    .hh-txt .t2 {
+      font-size: 8px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--gold); margin-top: 2px;
+    }
+    .hh-actions { display: flex; gap: 10px; }
+    .hh-btn {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .hh-btn svg { width: 20px; height: 20px; stroke: var(--text2); fill: none; stroke-width: 1.5; }
+    .hh-dot::after {
+      content: ''; position: absolute; top: 9px; right: 9px;
+      width: 7px; height: 7px; background: #ef4444; border-radius: 50%;
+      border: 2px solid var(--surface);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      margin: 0 16px; height: 150px; border-radius: 20px;
+      overflow: hidden; position: relative;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #0c1a3a 0%, #1a2d5a 100%);
+    }
+    .hero-bg::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 30%, rgba(201,169,110,0.2), transparent 60%);
+    }
+    .hero-inner {
+      position: relative; z-index: 2; height: 100%;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 24px; color: #fff;
+    }
+    .hero-ey {
+      font-size: 9px; font-weight: 600; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gold-light); margin-bottom: 8px;
+    }
+    .hero-h {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px; font-weight: 700; line-height: 1.15;
+    }
+    .hero-h em { font-style: italic; color: var(--gold-light); font-weight: 400; }
+    .hero-loc {
+      margin-top: 10px; display: flex; align-items: center; gap: 6px;
+      font-size: 11px; color: rgba(255,255,255,0.6);
+    }
+    .hero-loc svg { width: 12px; height: 12px; stroke: var(--gold-light); fill: none; stroke-width: 2; }
+
+    /* ===== SECTION ===== */
+    .sec-lbl {
+      padding: 20px 20px 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--green);
+    }
+
+    /* ===== VENUE GRID ===== */
+    .vgrid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; padding: 0 16px;
+    }
+    .vi {
+      display: flex; flex-direction: column; align-items: center;
+      cursor: pointer; padding: 14px 6px 12px;
+      border-radius: 18px; background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.25s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    .vi:hover { border-color: var(--gold); box-shadow: 0 4px 16px rgba(184,148,79,0.12); transform: translateY(-2px); }
+    .vi:active { transform: scale(0.97); }
+
+    .vi-img {
+      width: 80px; height: 80px;
+      border-radius: 18px; overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .vi-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .vi:hover .vi-img img { transform: scale(1.1); }
+
+    .vi-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 700; color: rgba(255,255,255,0.9);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .vi-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 12px; font-weight: 600;
+      text-align: center; line-height: 1.2;
+      color: var(--text); margin-bottom: 3px;
+    }
+    .vi-tag {
+      font-size: 8px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    /* ===== FEATURED SCROLL ===== */
+    .fscroll {
+      display: flex; gap: 12px; padding: 0 16px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .fscroll::-webkit-scrollbar { display: none; }
+
+    .fcard {
+      min-width: 270px; height: 150px;
+      border-radius: 18px; overflow: hidden;
+      position: relative; cursor: pointer; flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    .fcard-bg {
+      width: 100%; height: 100%;
+      background-size: cover; background-position: center;
+    }
+    .fcard:hover .fcard-bg { transform: scale(1.05); transition: transform 0.6s; }
+    .fcard-over {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+    }
+    .fcard-c { position: absolute; bottom: 14px; left: 16px; right: 16px; z-index: 2; color: #fff; }
+    .fcard-tag {
+      display: inline-block; background: var(--gold); color: #fff;
+      font-size: 8px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 4px; margin-bottom: 5px;
+    }
+    .fcard-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; }
+    .fcard-sub { font-size: 10px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+    /* ===== PROMO ===== */
+    .promo {
+      margin: 0 16px; padding: 14px 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; display: flex; align-items: center; gap: 14px;
+      cursor: pointer; transition: all 0.25s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    .promo:hover { border-color: var(--gold); box-shadow: 0 4px 16px rgba(184,148,79,0.1); }
+    .promo-ico {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(184,148,79,0.08);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .promo-ico svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .promo-bd { flex: 1; }
+    .promo-t { font-size: 14px; font-weight: 600; color: var(--text); }
+    .promo-s { font-size: 11px; color: var(--text3); margin-top: 1px; }
+    .promo-btn {
+      background: var(--green); color: #fff;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+      padding: 8px 16px; border-radius: 10px; white-space: nowrap;
+    }
+
+    /* ===== LOYALTY ===== */
+    .loyalty {
+      margin: 0 16px; padding: 14px 16px;
+      border-radius: 16px; background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    .lp { text-align: center; min-width: 50px; }
+    .lp .n { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--gold); }
+    .lp .l { font-size: 8px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text3); margin-top: 1px; }
+    .lsep { width: 1px; height: 34px; background: var(--border); }
+    .linfo { flex: 1; }
+    .linfo h4 { font-size: 13px; font-weight: 600; color: var(--text); }
+    .linfo p { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+    /* ===== BOTTOM NAV ===== */
+    .bnav {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(250,249,247,0.95);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around;
+      padding: 8px 8px 24px; z-index: 100;
+    }
+    @media (min-width: 500px) { .bnav { padding-bottom: 16px; } }
+    @media (max-width: 499px) { .bnav { padding-bottom: 28px; } }
+
+    .bn {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 3px; cursor: pointer; min-width: 56px;
+    }
+    .bn svg { width: 22px; height: 22px; stroke: var(--text4); fill: none; stroke-width: 1.5; transition: 0.25s; }
+    .bn span { font-size: 9px; font-weight: 600; color: var(--text4); transition: 0.25s; }
+    .bn.on svg { stroke: var(--green); }
+    .bn.on span { color: var(--green); }
+    .bn-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
+
+    /* ===== DETAIL SCREEN ===== */
+    .dhead { position: relative; height: 260px; overflow: hidden; }
+    .dhead img { width: 100%; height: 100%; object-fit: cover; }
+    .dhead-gradient {
+      width: 100%; height: 100%; background-size: cover; background-position: center;
+    }
+    .dhead-over {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--bg) 0%, rgba(250,249,247,0.3) 50%, transparent 100%);
+    }
+    .dhead-top {
+      position: absolute; top: 52px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 5;
+    }
+    .back {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(10px);
+      border: 1px solid rgba(0,0,0,0.06);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .back svg { width: 20px; height: 20px; stroke: var(--text); fill: none; stroke-width: 2; }
+    .dhead-info { position: absolute; bottom: 16px; left: 20px; right: 20px; z-index: 5; }
+    .dhi-tag {
+      display: inline-block; background: var(--gold); color: #fff;
+      font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 8px; margin-bottom: 8px;
+    }
+    .dhi-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px; font-weight: 700; line-height: 1.1; color: var(--green);
+    }
+    .dhi-sub { font-size: 13px; color: var(--text2); margin-top: 6px; }
+
+    /* Detail body */
+    .dbody { padding: 16px 16px 20px; }
+
+    .dinfo-row { display: flex; gap: 10px; margin-bottom: 18px; }
+    .dinfo-item {
+      flex: 1; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 8px; text-align: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    .dinfo-val { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--gold); }
+    .dinfo-lbl { font-size: 9px; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+    /* Menu grid */
+    .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 14px;
+      cursor: pointer; transition: all 0.25s;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    .mi:hover { border-color: var(--gold); box-shadow: 0 4px 16px rgba(184,148,79,0.1); transform: translateY(-2px); }
+    .mi:active { transform: scale(0.97); }
+
+    .mi-ico {
+      width: 46px; height: 46px; border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mi-ico svg { width: 22px; height: 22px; stroke-width: 1.5; fill: none; }
+    .mi-l { font-size: 13px; font-weight: 600; color: var(--text); }
+    .mi-d { font-size: 10px; color: var(--text3); line-height: 1.3; }
+
+    /* Colors */
+    .mc1 .mi-ico { background: rgba(184,148,79,0.1); }
+    .mc1 .mi-ico svg { stroke: var(--gold); }
+    .mc2 .mi-ico { background: rgba(34,197,94,0.08); }
+    .mc2 .mi-ico svg { stroke: #22c55e; }
+    .mc3 .mi-ico { background: rgba(59,130,246,0.08); }
+    .mc3 .mi-ico svg { stroke: #3b82f6; }
+    .mc4 .mi-ico { background: rgba(236,72,153,0.08); }
+    .mc4 .mi-ico svg { stroke: #ec4899; }
+    .mc5 .mi-ico { background: rgba(245,158,11,0.08); }
+    .mc5 .mi-ico svg { stroke: #f59e0b; }
+    .mc6 .mi-ico { background: rgba(139,92,246,0.08); }
+    .mc6 .mi-ico svg { stroke: #8b5cf6; }
+    .mc7 .mi-ico { background: rgba(249,115,22,0.08); }
+    .mc7 .mi-ico svg { stroke: #f97316; }
+    .mc8 .mi-ico { background: rgba(20,184,166,0.08); }
+    .mc8 .mi-ico svg { stroke: #14b8a6; }
+
+    .sp { height: 14px; }
+
+    /* Anim */
+    @keyframes up { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    .an { opacity: 0; animation: up 0.5s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}
+    .d4{animation-delay:.2s}.d5{animation-delay:.25s}.d6{animation-delay:.3s}
+    .d7{animation-delay:.35s}.d8{animation-delay:.4s}.d9{animation-delay:.5s}
+  </style>
+</head>
+<body>
+<div class="phone">
+
+<!-- ============= HOME ============= -->
+<div class="screen active" id="home">
+  <div class="sbar">
+    <span>14:32</span>
+    <div class="sbar-r">
+      <svg viewBox="0 0 24 14"><path d="M1 7l2 1.5c3.5-3.5 9.5-3.5 13 0L18 7C13.5 3 5.5 3 1 7zm5 4l3 3 3-3c-1.7-1.7-4.3-1.7-6 0z"/></svg>
+      <svg viewBox="0 0 28 14"><rect x="0" y="1" width="22" height="12" rx="3" stroke="var(--text)" stroke-width="1.5" fill="none" opacity="0.35"/><rect x="2" y="3" width="14" height="8" rx="1.5" fill="#22c55e"/></svg>
+    </div>
+  </div>
+
+  <div class="home-head an d1">
+    <div class="hh-logo">
+      <div class="hh-sq"><span>PR</span></div>
+      <div class="hh-txt">
+        <div class="t1">Puente Romano</div>
+        <div class="t2">Beach Resort</div>
+      </div>
+    </div>
+    <div class="hh-actions">
+      <div class="hh-btn hh-dot"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+      <div class="hh-btn"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+    </div>
+  </div>
+
+  <div class="hero an d2">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-ey">Welcome</div>
+      <h1 class="hero-h">Your resort<br><em>of excellence</em></h1>
+      <div class="hero-loc">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Golden Mile, Marbella &middot; 20+ exceptional venues
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-lbl an d3">FINE DINING</div>
+
+  <!-- Row 1 - Fine Dining -->
+  <div class="vgrid an d4">
+    <div class="vi" onclick="go('nobu')">
+      <div class="vi-img"><img src="https://www.puenteromano.com/media/guplapjr/hero2puenteromano_nobu_restaurant_1.jpg" alt="Nobu"></div>
+      <div class="vi-name">Nobu</div>
+      <div class="vi-tag">Japanese</div>
+    </div>
+    <div class="vi" onclick="go('lena')">
+      <div class="vi-img"><img src="https://www.puenteromano.com/media/msrbu1jy/len-a_-lolo-mestanza_11-3840.jpg" alt="Leña"></div>
+      <div class="vi-name">Lena</div>
+      <div class="vi-tag">Steakhouse</div>
+    </div>
+    <div class="vi" onclick="go('cipriani')">
+      <div class="vi-img"><img src="https://www.puenteromano.com/media/3affnp4g/pedrojaen_4q6a6572.jpg" alt="Cipriani"></div>
+      <div class="vi-name">Cipriani</div>
+      <div class="vi-tag">Italian</div>
+    </div>
+  </div>
+
+  <div style="height:10px"></div>
+
+  <!-- Row 2 - International -->
+  <div class="vgrid an d5">
+    <div class="vi" onclick="go('coya')">
+      <div class="vi-img"><img src="https://www.puenteromano.com/media/xr5fbbmm/hero3puenteromano_coya_3.jpg" alt="COYA"></div>
+      <div class="vi-name">COYA</div>
+      <div class="vi-tag">Peruvian</div>
+    </div>
+    <div class="vi" onclick="go('gaia')">
+      <div class="vi-img"><img src="https://www.puenteromano.com/media/cxccpnec/fish-market-1.jpg" alt="GAIA"></div>
+      <div class="vi-name">GAIA</div>
+      <div class="vi-tag">Greek</div>
+    </div>
+    <div class="vi" onclick="go('chiringuito')">
+      <div class="vi-img"><img src="https://www.puenteromano.com/media/jsxnzd50/_d1a5537.jpg" alt="Chiringuito"></div>
+      <div class="vi-name">Chiringuito</div>
+      <div class="vi-tag">Beach Club</div>
+    </div>
+  </div>
+
+  <div style="height:10px"></div>
+
+  <!-- Row 3 - Lifestyle -->
+  <div class="vgrid an d6">
+    <div class="vi" onclick="go('spa')">
+      <div class="vi-img"><img src="https://www.puenteromano.com/media/nfmpckzd/puenteromano_six_senses_spa_waiting_area.jpg" alt="Six Senses Spa"></div>
+      <div class="vi-name">Six Senses<br>Spa</div>
+      <div class="vi-tag">Wellness</div>
+    </div>
+    <div class="vi" onclick="go('plaza')">
+      <div class="vi-img"><img src="https://www.puenteromano.com/media/pbylfmsc/la-plaza-by-night.jpg" alt="La Plaza"></div>
+      <div class="vi-name">La Plaza</div>
+      <div class="vi-tag">Bar & Lounge</div>
+    </div>
+    <div class="vi" onclick="go('claudes')">
+      <div class="vi-img"><img src="https://www.puenteromano.com/media/pbylfmsc/la-plaza-by-night.jpg" alt="Claude's"></div>
+      <div class="vi-name">Claude's</div>
+      <div class="vi-tag">Live Music</div>
+    </div>
+  </div>
+
+  <div class="sec-lbl an d7">DISCOVER</div>
+
+  <div class="fscroll an d8">
+    <div class="fcard" onclick="go('thai')">
+      <img src="https://www.puenteromano.com/media/1igi3o00/dsc03726-enhanced-nr.jpg" alt="Thai Gallery">
+      <div class="fcard-over"></div>
+      <div class="fcard-c"><div class="fcard-tag">Thai Cuisine</div><div class="fcard-name">Thai Gallery</div><div class="fcard-sub">Traditional Thai cuisine</div></div>
+    </div>
+    <div class="fcard" onclick="go('purosushi')">
+      <img src="https://www.puenteromano.com/media/042hd052/purosushi-web.jpg" alt="PurOsushi">
+      <div class="fcard-over"></div>
+      <div class="fcard-c"><div class="fcard-tag">Omakase</div><div class="fcard-name">PurOsushi</div><div class="fcard-sub">Artisan sushi &middot; Omakase counter</div></div>
+    </div>
+    <div class="fcard" onclick="go('liban')">
+      <img src="https://www.puenteromano.com/media/pmnjq2kg/dsc09103-20231227-les-jardins-du-liban-noche-y-men%C3%BA.jpg" alt="Les Jardins du Liban">
+      <div class="fcard-over"></div>
+      <div class="fcard-c"><div class="fcard-tag">Lebanese</div><div class="fcard-name">Les Jardins du Liban</div><div class="fcard-sub">Authentic Lebanese cuisine</div></div>
+    </div>
+    <div class="fcard" onclick="go('elpimpi')">
+      <img src="https://www.puenteromano.com/media/bgrlkjwk/humad-elpimpi-food2-0062.jpg" alt="El Pimpi">
+      <div class="fcard-over"></div>
+      <div class="fcard-c"><div class="fcard-tag">Andalusian</div><div class="fcard-name">El Pimpi</div><div class="fcard-sub">Contemporary Andalusian tavern</div></div>
+    </div>
+    <div class="fcard">
+      <img src="https://www.puenteromano.com/media/yfog4gla/coya-club-website-recorte.jpg" alt="COYA Club">
+      <div class="fcard-over"></div>
+      <div class="fcard-c"><div class="fcard-tag">New</div><div class="fcard-name">COYA Club</div><div class="fcard-sub">Dining to dancing &middot; DJs & live music</div></div>
+    </div>
+  </div>
+
+  <div class="sp"></div>
+
+  <div class="promo an d9">
+    <div class="promo-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+    <div class="promo-bd">
+      <div class="promo-t">Nobu Experience</div>
+      <div class="promo-s">Tasting menu &middot; Black Cod Miso</div>
+    </div>
+    <div class="promo-btn">Book now</div>
+  </div>
+
+  <div class="sp"></div>
+
+  <div class="loyalty an d9">
+    <div class="lp"><div class="n">0</div><div class="l">Points</div></div>
+    <div class="lsep"></div>
+    <div class="linfo"><h4>Loyalty Programme</h4><p>Earn points across all 20+ venues</p></div>
+  </div>
+
+  <div style="height:30px"></div>
+</div>
+
+<!-- ============= NOBU ============= -->
+<div class="screen" id="s-nobu">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/guplapjr/hero2puenteromano_nobu_restaurant_1.jpg" alt="Nobu">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Japanese Fine Dining</div><div class="dhi-name">Nobu</div><div class="dhi-sub">Chef Eleni Manouso &middot; Puente Romano</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.9</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">World</div><div class="dinfo-lbl">Renowned</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">19-1h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Menu</div><div class="mi-d">Black Cod Miso & signatures</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Tables & terrace</div></div>
+      <div class="mi mc3"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div><div class="mi-l">Floor Plan</div><div class="mi-d">Choose your table</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc5"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="mi-l">Omakase</div><div class="mi-d">Chef's table experience</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery & ambiance</div></div>
+      <div class="mi mc7"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="mi-l">Reviews</div><div class="mi-d">Ratings & reviews</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= LENA ============= -->
+<div class="screen" id="s-lena">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/msrbu1jy/len-a_-lolo-mestanza_11-3840.jpg" alt="Leña">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Steakhouse</div><div class="dhi-name">Lena</div><div class="dhi-sub">Chef Dani Garcia &middot; Meats & embers</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.8</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">Dani</div><div class="dinfo-lbl">Garcia</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">13-0h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Menu</div><div class="mi-d">Meats, surf & turf</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Tables & terrace</div></div>
+      <div class="mi mc3"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div><div class="mi-l">Floor Plan</div><div class="mi-d">Choose your seat</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc5"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="mi-l">Events</div><div class="mi-d">Parties & private</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery & ambiance</div></div>
+      <div class="mi mc7"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="mi-l">Reviews</div><div class="mi-d">Ratings & reviews</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= CIPRIANI ============= -->
+<div class="screen" id="s-cipriani">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/3affnp4g/pedrojaen_4q6a6572.jpg" alt="Cipriani">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Italian</div><div class="dhi-name">Cipriani</div><div class="dhi-sub">Since 1931 &middot; Italian institution</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.8</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">1931</div><div class="dinfo-lbl">Since</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">7-0h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Menu</div><div class="mi-d">Carpaccio, Bellini & classics</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Breakfast & dinner</div></div>
+      <div class="mi mc3"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div><div class="mi-l">Floor Plan</div><div class="mi-d">Choose your table</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery & ambiance</div></div>
+      <div class="mi mc7"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="mi-l">Reviews</div><div class="mi-d">Ratings & reviews</div></div>
+      <div class="mi mc5"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="mi-l">Brunch</div><div class="mi-d">Weekend & holidays</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= COYA ============= -->
+<div class="screen" id="s-coya">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/xr5fbbmm/hero3puenteromano_coya_3.jpg" alt="COYA">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Peruvian Fusion</div><div class="dhi-name">COYA</div><div class="dhi-sub">Peruvian cuisine &middot; Japan, China & Spain</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.7</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">Fusion</div><div class="dinfo-lbl">Style</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">19-2h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Menu</div><div class="mi-d">Ceviche, tiraditos & pisco</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Tables & VIP</div></div>
+      <div class="mi mc5"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="mi-l">COYA Club</div><div class="mi-d">Dining to dancing</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc3"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div><div class="mi-l">Plan</div><div class="mi-d">Zones & terrace</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery & nightlife</div></div>
+      <div class="mi mc7"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="mi-l">Reviews</div><div class="mi-d">Ratings</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= GAIA ============= -->
+<div class="screen" id="s-gaia">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/cxccpnec/fish-market-1.jpg" alt="GAIA">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Greek-Mediterranean</div><div class="dhi-name">GAIA</div><div class="dhi-sub">Chefs Izu Ani & Orestis Kotefas</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.8</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">2 Chefs</div><div class="dinfo-lbl">Signature</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">19-0h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Menu</div><div class="mi-d">Mezzes, fish & grills</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Tables & terrace</div></div>
+      <div class="mi mc3"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div><div class="mi-l">Floor Plan</div><div class="mi-d">Choose your table</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= CHIRINGUITO ============= -->
+<div class="screen" id="s-chiringuito">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/jsxnzd50/_d1a5537.jpg" alt="Chiringuito">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Beach Club</div><div class="dhi-name">Chiringuito</div><div class="dhi-sub">Beachfront &middot; Mediterranean</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.7</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">Beach</div><div class="dinfo-lbl">Front</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">8-20h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Menu</div><div class="mi-d">Gazpacho, oysters & fish</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Sun loungers & tables</div></div>
+      <div class="mi mc3"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div><div class="mi-l">Beach Plan</div><div class="mi-d">Zones & VIP</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc5"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="mi-l">Breakfast</div><div class="mi-d">8:30-11am beachfront</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery</div></div>
+      <div class="mi mc7"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="mi-l">Reviews</div><div class="mi-d">Ratings</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= SIX SENSES SPA ============= -->
+<div class="screen" id="s-spa">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/nfmpckzd/puenteromano_six_senses_spa_waiting_area.jpg" alt="Six Senses Spa">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Wellness</div><div class="dhi-name">Six Senses Spa</div><div class="dhi-sub">Treatments, fitness & serenity</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.9</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">50+</div><div class="dinfo-lbl">Treatments</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">9-21h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="mi-l">Treatments</div><div class="mi-d">Massages, face & body</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Slots & treatments</div></div>
+      <div class="mi mc3"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10m-6 10V4M6 20v-6"/></svg></div><div class="mi-l">Fitness</div><div class="mi-d">TechnoGym & classes</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc5"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div class="mi-l">Wet Area</div><div class="mi-d">Sauna, steam & baths</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery & spaces</div></div>
+      <div class="mi mc7"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="mi-l">Reviews</div><div class="mi-d">Ratings</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Rates & access</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= LA PLAZA ============= -->
+<div class="screen" id="s-plaza">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/pbylfmsc/la-plaza-by-night.jpg" alt="La Plaza">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Bar & Lounge</div><div class="dhi-name">La Plaza</div><div class="dhi-sub">Cocktails & DJs &middot; Andalusian square</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.6</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">DJs</div><div class="dinfo-lbl">Live</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">18-2h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Cocktails</div><div class="mi-d">Menu & signatures</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Tables & VIP</div></div>
+      <div class="mi mc5"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="mi-l">Line-up</div><div class="mi-d">DJs & schedule</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery & nightlife</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= CLAUDE'S ============= -->
+<div class="screen" id="s-claudes">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/pbylfmsc/la-plaza-by-night.jpg" alt="Claude's">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Live Music Bar</div><div class="dhi-name">Claude's</div><div class="dhi-sub">Soul, funk, jazz & rock &middot; Cocktails</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.7</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">Live</div><div class="dinfo-lbl">Music</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">21-3h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Cocktails</div><div class="mi-d">Menu & classics</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Tables & VIP</div></div>
+      <div class="mi mc5"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="mi-l">Schedule</div><div class="mi-d">Artists & events</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery & ambiance</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= THAI GALLERY ============= -->
+<div class="screen" id="s-thai">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/1igi3o00/dsc03726-enhanced-nr.jpg" alt="Thai Gallery">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Thai</div><div class="dhi-name">Thai Gallery</div><div class="dhi-sub">Authentic traditional Thai cuisine</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.7</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">Auth.</div><div class="dinfo-lbl">Thai</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">19-0h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Menu</div><div class="mi-d">Curry, pad Thai & wok</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Tables & terrace</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery</div></div>
+      <div class="mi mc7"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="mi-l">Reviews</div><div class="mi-d">Ratings</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= PUROSUSHI ============= -->
+<div class="screen" id="s-purosushi">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/042hd052/purosushi-web.jpg" alt="PurOsushi">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Omakase</div><div class="dhi-name">PurOsushi</div><div class="dhi-sub">Artisan sushi &middot; Japanese counter</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.8</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">12</div><div class="dinfo-lbl">Seats</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">19-0h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Menu</div><div class="mi-d">Omakase & a la carte</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Counter & lounge</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery</div></div>
+      <div class="mi mc7"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="mi-l">Reviews</div><div class="mi-d">Ratings</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= LES JARDINS DU LIBAN ============= -->
+<div class="screen" id="s-liban">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/pmnjq2kg/dsc09103-20231227-les-jardins-du-liban-noche-y-men%C3%BA.jpg" alt="Les Jardins du Liban">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Lebanese</div><div class="dhi-name">Les Jardins du Liban</div><div class="dhi-sub">Authentic Lebanese cuisine &middot; Garden</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.7</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">Garden</div><div class="dinfo-lbl">Magical</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">19-0h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Menu</div><div class="mi-d">Mezzes, grills & wines</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Garden tables</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery</div></div>
+      <div class="mi mc7"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="mi-l">Reviews</div><div class="mi-d">Ratings</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= EL PIMPI ============= -->
+<div class="screen" id="s-elpimpi">
+  <div class="dhead">
+    <img src="https://www.puenteromano.com/media/bgrlkjwk/humad-elpimpi-food2-0062.jpg" alt="El Pimpi">
+    <div class="dhead-over"></div>
+    <div class="dhead-top"><div class="back" onclick="goHome()"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div></div>
+    <div class="dhead-info"><div class="dhi-tag">Andalusian Tavern</div><div class="dhi-name">El Pimpi</div><div class="dhi-sub">Southern Spanish traditions & culture</div></div>
+  </div>
+  <div class="dbody">
+    <div class="dinfo-row">
+      <div class="dinfo-item"><div class="dinfo-val">4.6</div><div class="dinfo-lbl">Rating</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">Tapas</div><div class="dinfo-lbl">Style</div></div>
+      <div class="dinfo-item"><div class="dinfo-val">12-0h</div><div class="dinfo-lbl">Hours</div></div>
+    </div>
+    <div class="mgrid">
+      <div class="mi mc1"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="mi-l">Menu</div><div class="mi-d">Tapas, wines & Andalusian dishes</div></div>
+      <div class="mi mc2"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mi-l">Book</div><div class="mi-d">Tables & terrace</div></div>
+      <div class="mi mc4"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="mi-l">Payment</div><div class="mi-d">Apple Pay & card</div></div>
+      <div class="mi mc6"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="mi-l">Gallery</div><div class="mi-d">Gallery</div></div>
+      <div class="mi mc7"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="mi-l">Reviews</div><div class="mi-d">Ratings</div></div>
+      <div class="mi mc8"><div class="mi-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="mi-l">Info</div><div class="mi-d">Access & contact</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <div class="bn on" onclick="goHome()">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+    <div class="bn-dot"></div>
+  </div>
+  <div class="bn">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Book</span>
+  </div>
+  <div class="bn">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+    <span>Loyalty</span>
+  </div>
+  <div class="bn">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Profile</span>
+  </div>
+</nav>
+
+</div>
+
+<script>
+function go(id) {
+  document.getElementById('home').classList.remove('active');
+  const s = document.getElementById('s-' + id);
+  if (s) { s.scrollTop = 0; s.classList.add('active'); }
+}
+function goHome() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('home').classList.add('active');
+}
+document.querySelectorAll('.vi,.mi,.fcard,.bn,.back,.promo').forEach(el => {
+  el.addEventListener('touchstart', () => { el.style.transform='scale(0.95)'; el.style.transition='transform 0.1s'; }, {passive:true});
+  el.addEventListener('touchend', () => { setTimeout(() => el.style.transform='', 80); }, {passive:true});
+});
+</script>
+</body>
+</html>

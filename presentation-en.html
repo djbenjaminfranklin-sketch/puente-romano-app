@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spynners Lab - Proposal for Puente Romano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141418;
+      --surface2: #1a1a22;
+      --border: #2a2a34;
+      --text: #f0ece6;
+      --text2: #a0a0a8;
+      --text3: #6a6a72;
+      --gold: #c9a96e;
+      --gold-dark: #b8944f;
+      --green: #2a6e4a;
+      --green-light: #3a8a5a;
+      --red: #e85050;
+      --red-bg: rgba(232,80,80,0.08);
+      --green-bg: rgba(42,110,74,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .section {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 80px 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .section-line {
+      width: 80px; height: 3px;
+      background: var(--gold);
+      margin: 0 auto 40px;
+      border-radius: 2px;
+    }
+
+    .section-intro {
+      text-align: center;
+      font-size: 17px;
+      color: var(--text2);
+      max-width: 600px;
+      margin: 0 auto 50px;
+      line-height: 1.7;
+    }
+
+    .cover {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .cover-logo {
+      width: 100px; height: 100px;
+      border-radius: 24px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .cover-logo span {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 700; color: var(--gold);
+    }
+
+    .cover h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 7vw, 64px);
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    .cover .subtitle {
+      font-size: 18px;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .cover .client-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 700;
+      color: var(--green-light);
+      margin-bottom: 40px;
+    }
+
+    .cover-line {
+      width: 100px; height: 3px;
+      background: var(--gold);
+      margin: 0 auto 40px;
+      border-radius: 2px;
+    }
+
+    .cover .tagline { font-size: 17px; color: var(--text2); margin-bottom: 6px; }
+    .cover .stores { font-size: 14px; color: var(--text3); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 16px;
+      width: 100%;
+      transition: border-color 0.3s;
+    }
+    .card:hover { border-color: var(--gold-dark); }
+
+    .card-dot {
+      display: flex; align-items: flex-start; gap: 16px;
+    }
+    .card-dot::before {
+      content: '';
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+    .card-red .card-dot::before { background: var(--red); }
+    .card-green .card-dot::before { background: var(--green-light); }
+    .card-gold .card-dot::before { background: var(--gold); }
+
+    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+    .gold-banner {
+      background: var(--gold); color: var(--bg);
+      text-align: center; padding: 20px 24px;
+      border-radius: 12px; margin: 30px 0; width: 100%;
+    }
+    .gold-banner h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .gold-banner p { font-size: 14px; opacity: 0.8; }
+
+    .gold-banner-outline {
+      border: 2px solid var(--gold);
+      text-align: center; padding: 24px;
+      border-radius: 12px; margin: 30px 0; width: 100%;
+    }
+    .gold-banner-outline h3 { font-size: 18px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+    .gold-banner-outline p { font-size: 14px; color: var(--text2); }
+
+    .app-tree { width: 100%; }
+    .app-tree-header {
+      background: var(--gold); color: var(--bg);
+      text-align: center; padding: 16px; border-radius: 12px;
+      font-size: 16px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    .app-tree-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 18px 20px; margin-bottom: 10px;
+    }
+    .app-tree-item h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .app-tree-item p { font-size: 13px; color: var(--text2); }
+
+    .feat-list {
+      width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 20px;
+    }
+    .feat-item {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 15px; color: var(--text2);
+    }
+    .feat-item::before {
+      content: ''; width: 8px; height: 8px;
+      border-radius: 50%; background: var(--green-light); flex-shrink: 0;
+    }
+
+    .compare { width: 100%; }
+    .compare-head {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-bottom: 16px;
+    }
+    .compare-head div {
+      text-align: center; padding: 14px; border-radius: 10px;
+      font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .ch-left { background: var(--red-bg); color: var(--red); }
+    .ch-right { background: var(--green-bg); color: var(--green-light); }
+
+    .compare-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-bottom: 10px;
+    }
+    .compare-row div {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px;
+      font-size: 14px; color: var(--text2); line-height: 1.5;
+    }
+
+    .closing-msg {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 4vw, 32px); font-weight: 700;
+      color: var(--gold); text-align: center;
+      margin: 50px 0 20px; font-style: italic;
+    }
+
+    .closing-sub {
+      text-align: center; font-size: 14px; color: var(--text3); margin-bottom: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 60px 16px; }
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== SLIDE 1 : COVER ===== -->
+<div class="cover">
+  <div class="cover-logo"><span>S</span></div>
+  <h1>SPYNNERS LAB</h1>
+  <div class="subtitle">Proposal for</div>
+  <div class="client-name">PUENTE ROMANO</div>
+  <div class="cover-line"></div>
+  <div class="tagline">Your 20+ venues. One single application.</div>
+  <div class="stores">App Store & Google Play</div>
+</div>
+
+<!-- ===== SLIDE 2 : THE PROBLEM ===== -->
+<div class="section">
+  <div class="section-title">THE PROBLEM</div>
+  <div class="section-line"></div>
+  <p class="section-intro">Puente Romano Beach Resort operates over 20 premium restaurants, bars and venues in Marbella. Today, the digital management of this exceptional offering does not reflect the resort's excellence.</p>
+
+  <div class="card card-red">
+    <div class="card-dot"><div>
+      <h3>One website, but no interactivity</h3>
+      <p>puenteromano.com showcases your 20+ venues, but a guest cannot directly book a table at Nobu, COYA or Lena from a unified and seamless interface.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-red">
+    <div class="card-dot"><div>
+      <h3>Fragmented reservations</h3>
+      <p>Each restaurant has its own booking system (or none at all). Guests must navigate between different tools, call, or send a WhatsApp for each venue.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-red">
+    <div class="card-dot"><div>
+      <h3>No connection between 20+ venues</h3>
+      <p>A guest dining at Nobu receives no suggestion to discover COYA, Thai Gallery, or the Six Senses Spa. Zero cross-selling between your venues.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-red">
+    <div class="card-dot"><div>
+      <h3>No direct guest relationship</h3>
+      <p>You have no direct communication channel with your guests. No push notifications to announce a DJ at La Plaza, a special menu at Lena, or a spa promotion.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-red">
+    <div class="card-dot"><div>
+      <h3>Commissions on third-party platforms</h3>
+      <p>Booking platforms charge commissions on every cover. With 20+ venues and thousands of covers per month, these fees add up significantly.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-red">
+    <div class="card-dot"><div>
+      <h3>No unified loyalty programme</h3>
+      <p>A regular Cipriani guest earning points redeemable at Claude's or the Spa? Impossible today. Each venue operates in its own silo.</p>
+    </div></div>
+  </div>
+
+  <p style="color:var(--gold);font-size:20px;font-weight:700;font-style:italic;text-align:center;margin-top:40px;">There is a simple solution.</p>
+</div>
+
+<!-- ===== SLIDE 3 : THE SOLUTION ===== -->
+<div class="section">
+  <div class="section-title">THE SOLUTION</div>
+  <div class="section-line"></div>
+  <p class="section-intro">A single mobile application in Puente Romano's branding, available on the App Store and Google Play. Your 20+ venues connected, accessible in one tap.</p>
+
+  <div class="gold-banner">
+    <h3>BONUS: your new website included</h3>
+    <p>The app transforms into a mirror website. One single tool replaces and modernises your digital presence.</p>
+  </div>
+
+  <div class="app-tree">
+    <div class="app-tree-header">Puente Romano App</div>
+
+    <div class="app-tree-item"><h4>Nobu</h4><p>Japanese fine dining, reservation, tasting menu, omakase</p></div>
+    <div class="app-tree-item"><h4>Lena</h4><p>Dani Garcia steakhouse, reservation, menu, events</p></div>
+    <div class="app-tree-item"><h4>Cipriani</h4><p>Italian institution, breakfast, dinner, Bellini bar</p></div>
+    <div class="app-tree-item"><h4>COYA & COYA Club</h4><p>Peruvian cuisine, bar, club, dining-to-dancing</p></div>
+    <div class="app-tree-item"><h4>GAIA</h4><p>Greek-Mediterranean, chefs Izu Ani & Orestis Kotefas</p></div>
+    <div class="app-tree-item"><h4>Chiringuito</h4><p>Beach club, beachfront breakfast, sun loungers & tables</p></div>
+    <div class="app-tree-item"><h4>Thai Gallery</h4><p>Authentic Thai cuisine, contemporary-traditional setting</p></div>
+    <div class="app-tree-item"><h4>PurOsushi</h4><p>Artisan sushi, omakase counter, a la carte lounge</p></div>
+    <div class="app-tree-item"><h4>Les Jardins du Liban</h4><p>Lebanese cuisine, magical garden, curated wines</p></div>
+    <div class="app-tree-item"><h4>El Pimpi</h4><p>Contemporary Andalusian tavern, tapas & Southern culture</p></div>
+    <div class="app-tree-item"><h4>La Plaza & Claude's</h4><p>Cocktails, DJs, live music, soul, funk, jazz & rock</p></div>
+    <div class="app-tree-item"><h4>Six Senses Spa</h4><p>Treatments, massages, TechnoGym fitness, wet area, booking</p></div>
+    <div class="app-tree-item"><h4>Tennis Club & Activities</h4><p>10 courts, coaching, pilates, water sports, golf</p></div>
+    <div class="app-tree-item"><h4>Boutiques</h4><p>Boutique Puente Romano, Pompeu Marbella (Valentino, Fendi)</p></div>
+    <div class="app-tree-item"><h4>+ Cheat, Rachel's, Celicioso, Lagom!, NYX...</h4><p>All resort venues in one single interface</p></div>
+  </div>
+
+  <div class="feat-list">
+    <div class="feat-item">Push notifications (events, promotions, reminders)</div>
+    <div class="feat-item">Multi-venue loyalty programme</div>
+    <div class="feat-item">Secure payment (Apple Pay, card, deposit)</div>
+    <div class="feat-item">Centralised back-office for the entire resort</div>
+    <div class="feat-item">Guest profile with history and preferences</div>
+    <div class="feat-item">Premium design in Puente Romano branding</div>
+    <div class="feat-item">API connection with your existing systems</div>
+    <div class="feat-item">Mirror website included</div>
+    <div class="feat-item">Room service & digital concierge</div>
+    <div class="feat-item">Differentiated guest and visitor experience</div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 4 : FEATURES ===== -->
+<div class="section">
+  <div class="section-title">FEATURES</div>
+  <div class="section-line"></div>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>Smart booking</h3>
+      <p>Your guests book 24/7 directly from the app. Choice of venue, date, number of guests, zone (terrace, VIP, omakase counter...). No more calls or third-party platforms.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>Interactive floor plan</h3>
+      <p>Each venue displays its floor plan. The guest sees available tables, zones, minimum spending, and selects in one tap. Your team receives the booking instantly.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>In-app payment</h3>
+      <p>Deposit or full payment via Apple Pay or credit card. Secure, fast, frictionless. Drastic reduction in no-shows thanks to deposits.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>Push notifications</h3>
+      <p>Inform all your guests in one click: special night at COYA, DJ at La Plaza, new menu at Nobu, spa offer... Open rate 5x higher than emails.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>Centralised back-office</h3>
+      <p>One single dashboard for your 20+ venues. View bookings, manage tables, track revenue in real time. No more separate tools.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>Loyalty programme</h3>
+      <p>Reward your regular guests across ALL your venues. A Cipriani guest discovers COYA, earns points, books a Six Senses Spa treatment, becomes a resort-wide VIP.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>Premium guest experience</h3>
+      <p>Hotel guests access an enriched experience: room service, spa booking, activities, digital concierge. Everything from their phone, without going through reception.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 5 : WHY AN APP? ===== -->
+<div class="section">
+  <div class="section-title">WHY AN APP?</div>
+  <div class="section-line"></div>
+
+  <div class="compare">
+    <div class="compare-head">
+      <div class="ch-left">TODAY</div>
+      <div class="ch-right">WITH THE APP</div>
+    </div>
+
+    <div class="compare-row">
+      <div>Fragmented bookings per restaurant</div>
+      <div>Unified 24/7 booking for all 20+ venues</div>
+    </div>
+    <div class="compare-row">
+      <div>Commissions on every third-party platform</div>
+      <div>0% commission, it's your own application</div>
+    </div>
+    <div class="compare-row">
+      <div>Guest forgets and doesn't return</div>
+      <div>Push notification = instant reminder</div>
+    </div>
+    <div class="compare-row">
+      <div>No centralised guest data</div>
+      <div>Complete and unified database</div>
+    </div>
+    <div class="compare-row">
+      <div>No cross-selling between venues</div>
+      <div>A Nobu guest discovers COYA and the Spa</div>
+    </div>
+    <div class="compare-row">
+      <div>No inter-venue loyalty</div>
+      <div>VIP programme across the entire resort</div>
+    </div>
+    <div class="compare-row">
+      <div>Guest experience limited to reception</div>
+      <div>Digital concierge in their pocket</div>
+    </div>
+    <div class="compare-row">
+      <div>Standard digital image for a 5* resort</div>
+      <div>Premium and innovative image</div>
+    </div>
+  </div>
+
+  <div class="gold-banner-outline">
+    <h3>Fast return on investment</h3>
+    <p>Eliminating third-party commissions across 20+ venues and thousands of monthly covers easily covers the cost of the app.</p>
+  </div>
+</div>
+
+<!-- ===== SLIDE 6 : INTEGRATION ===== -->
+<div class="section">
+  <div class="section-title">INTEGRATION</div>
+  <div class="section-line"></div>
+  <p class="section-intro">The application does not replace your existing tools. It connects to your current systems via API for a smooth transition, with zero service interruption.</p>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>POS System</h3>
+      <p>Synchronisation with your current system. Bookings flow directly into your POS.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>Existing booking platforms</h3>
+      <p>Connection with your current platforms during transition. Progressive migration to the app's integrated system.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>Payment (Stripe)</h3>
+      <p>Stripe integration for secure payments. Apple Pay, Google Pay, credit cards. Deposits and full payments.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>Hotel PMS (Opera, Mews...)</h3>
+      <p>Connection with your hotel management system. Restaurant bookings integrate into the hotel guest profile.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-gold">
+    <div class="card-dot"><div>
+      <h3>Guest data (CRM)</h3>
+      <p>All guest data centralised: booking history, preferences, loyalty programme, spending per venue.</p>
+    </div></div>
+  </div>
+
+  <div class="gold-banner-outline">
+    <h3>Progressive migration, zero interruption</h3>
+    <p>The app can run in parallel with your current tools. Your teams continue working normally during deployment. Transition happens venue by venue, at your pace.</p>
+  </div>
+</div>
+
+<!-- ===== SLIDE 7 : OUR EXPERTISE ===== -->
+<div class="section">
+  <div class="section-title">OUR EXPERTISE</div>
+  <div class="section-line"></div>
+  <p class="section-intro">Application built and published on the App Store. Live streaming, real-time chat, push notifications, payments, Apple & Google authentication.</p>
+
+  <div class="card card-green">
+    <div class="card-dot"><div>
+      <h3>Published on the App Store</h3>
+      <p>We have already designed, developed and published a complete mobile application with: authentication, payments, push notifications, real-time chat and live streaming.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-green">
+    <div class="card-dot"><div>
+      <h3>Cutting-edge technology</h3>
+      <p>React Native for iOS & Android, Firebase for real-time features, Stripe for payments, RESTful APIs for integrations. Native code when needed.</p>
+    </div></div>
+  </div>
+
+  <div class="card card-green">
+    <div class="card-dot"><div>
+      <h3>Bespoke design</h3>
+      <p>Every application is designed to match the client's branding and identity. Premium design, smooth animations, flawless user experience.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 8 : CLOSING ===== -->
+<div class="cover" style="min-height:80vh;">
+  <div class="cover-logo"><span>S</span></div>
+  <h1>SPYNNERS LAB</h1>
+  <div class="subtitle">Bespoke application studio</div>
+  <div style="font-size:14px;color:var(--text3);margin-bottom:50px;">spynnerslab.com</div>
+
+  <div class="closing-msg">Puente Romano deserves its own application.</div>
+
+  <div class="closing-sub">Premium design &nbsp;|&nbsp; App Store & Google Play &nbsp;|&nbsp; Ongoing support</div>
+  <div class="closing-sub" style="color:var(--text3);font-size:13px;">API integration &nbsp;|&nbsp; Progressive migration &nbsp;|&nbsp; Zero interruption</div>
+</div>
+
+</body>
+</html>
